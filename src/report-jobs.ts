@@ -465,7 +465,7 @@ export const jobTools: ToolDef[] = [
       "Start a durable background report before long API work. Returns job_id immediately; poll get_report_job, never repeat the full request while running. Same account and parameters deduplicate. Continue after client disconnect. Reports remain read-only in MoySklad.",
     schema: z.object({
       tool: z.enum([...supported] as [string, ...string[]]),
-      parameters: z.record(z.unknown()),
+      parameters: z.record(z.string(), z.unknown()),
       request_key: z.string().max(100).optional(),
     }),
     handler: async (p) => JSON.stringify(await reportJobs.start(p.tool, p.parameters, p.request_key)),
@@ -474,14 +474,14 @@ export const jobTools: ToolDef[] = [
     name: "get_report_job",
     description:
       "Quick status lookup independent of report calculations. Read durable report state, stage, progress, safe error and final result/export by job_id. Unknown total has percent=null. Restart preserves failed recoverable history.",
-    schema: z.object({ job_id: z.string().uuid() }),
+    schema: z.object({ job_id: z.guid() }),
     handler: async (p) => JSON.stringify(await reportJobs.status(p.job_id)),
   },
   {
     name: "cancel_report_job",
     description:
       "Idempotently cancel a queued or running report for this MoySklad account. Stops further upstream requests; poll until cancelled. Does not modify MoySklad business data.",
-    schema: z.object({ job_id: z.string().uuid() }),
+    schema: z.object({ job_id: z.guid() }),
     handler: async (p) => JSON.stringify(await reportJobs.cancel(p.job_id)),
   },
 ];
