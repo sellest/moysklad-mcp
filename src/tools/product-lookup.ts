@@ -6,7 +6,7 @@ import type { ToolDef } from "../types.js";
 
 export const getProductsByIdsSchema = z.object({
   ids: z
-    .array(z.string().uuid())
+    .array(z.guid())
     .min(1)
     .max(1000)
     .describe(

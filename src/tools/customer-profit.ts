@@ -8,7 +8,7 @@ import { normalizeReportMoment, reportPeriodSchema, reportQuery } from "../repor
 import { sourcePages } from "../streaming-source.js";
 import type { ToolDef } from "../types.js";
 
-const uuidList = z.array(z.string().uuid()).max(100);
+const uuidList = z.array(z.guid()).max(100);
 export const customerProfitMarketplacesSchema = z
   .object({ wildberries: uuidList.default([]), ozon: uuidList.default([]) })
   .strict();
@@ -144,7 +144,7 @@ export async function handleGetCustomerProfitReport(params: CustomerProfitParams
               counterparty.meta.href,
             )
           : null;
-      const parsedId = z.string().uuid().safeParse(match?.[1]);
+      const parsedId = z.guid().safeParse(match?.[1]);
       if (!parsedId.success || typeof counterparty?.name !== "string" || !counterparty.name.trim())
         throw new Error("REPORT_ID: Report row lacks a valid counterparty identity/name.");
       const id = parsedId.data.toLowerCase();

@@ -8,7 +8,7 @@ const stringFilter = (field: string, uuid = false) =>
       field: z.literal(field),
       op: z.enum(uuid ? ["eq", "in"] : ["eq", "in", "contains"]),
       value: uuid
-        ? z.union([z.string().uuid(), z.array(z.string().uuid()).min(1).max(100)])
+        ? z.union([z.guid(), z.array(z.guid()).min(1).max(100)])
         : z.union([scalar, z.array(scalar).min(1).max(100)]),
     })
     .strict();
@@ -117,7 +117,7 @@ export const analyticsQuerySchema = z
     category: z
       .object({
         source: z.enum(["product_folder", "attribute"]).default("product_folder"),
-        attribute_id: z.string().uuid().optional(),
+        attribute_id: z.guid().optional(),
         attribute_name: z.string().min(1).max(100).optional(),
       })
       .strict()

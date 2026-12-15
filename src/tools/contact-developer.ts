@@ -25,8 +25,8 @@ export const contactDeveloperSchema = z.object({
     .array(text(100).regex(/^[a-zA-Z0-9_.:-]+$/))
     .max(20)
     .default([]),
-  job_id: z.string().uuid().optional(),
-  correlation_id: z.string().uuid().optional(),
+  job_id: z.guid().optional(),
+  correlation_id: z.guid().optional(),
 });
 
 /** Best-effort credential removal, not a general personal/business data classifier. */
