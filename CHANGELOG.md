@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.8.0
+
+- Add read-only get_ordered_stock_levels: separate physical stock tables (default 0, 1, 2 pcs) for
+  articles/sizes ordered on a day, with ordered quantity, physical stock, reserve and free stock.
+- Query stock by exact modification IDs in batches of 20 with pagination; a failed batch falls back to
+  per-ID requests. Parent cards are ignored, never merged with sizes.
+- Never report missing stock as zero: unconfirmed items go to unknown_stock and the result is partial,
+  with order/stock diagnostics. Authentication failures abort instead of degrading.
+- Runs as a background report job; analytics profile now has 29 tools (77 in full).
+
 ## 3.4.4
 
 - Add read-only get_stock_at_date for end-of-day physical balances, combined or by warehouse.

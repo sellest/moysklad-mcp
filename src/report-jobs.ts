@@ -42,6 +42,7 @@ export interface ReportJob {
   cancel_requested_at?: string;
 }
 const supported = new Set([
+  "get_ordered_stock_levels",
   "query_analytics",
   "get_stock_at_date",
   "get_sales_by_size",
